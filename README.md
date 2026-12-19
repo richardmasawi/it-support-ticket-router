@@ -1,58 +1,46 @@
-# IT Support Ticket Router
+IT Support Ticket Router
 
 Type in an IT support ticket and it guesses which team should handle it.
 
-Open in collab: https://colab.research.google.com/github/richardmasawi/it-support-ticket-router/blob/main/IT_SUPPORT_TICKET_ROUTER.ipynb
-
-Live screenshot of the demo:
-<img width="1917" height="690" alt="image" src="https://github.com/user-attachments/assets/e3d1cd7c-bee0-43be-be33-42101d392ca1" />
+Open In Colab:
 
 
-
-## What it does
+What it does
 
 You type something like "my laptop won't turn on". It picks one of four teams and shows a score for each:
 
-- **Cloud & Network**: servers, VPN, wifi, databases
-- **Security & Access**: passwords, logins, permissions, scam emails
-- **Hardware & Devices**: laptops, screens, printers, headsets
-- **Billing & Licensing**: invoices, subscriptions, license keys
+Cloud & Network: servers, VPN, wifi, databases
+Security & Access: passwords, logins, permissions, scam emails
+Hardware & Devices: laptops, screens, printers, headsets
+Billing & Licensing: invoices, subscriptions, license keys
+How it works
+Clean up the text. Lowercase it and remove symbols, but keep numbers like "403" and "2FA".
+Turn the words into numbers with TF-IDF, so common words count less and rare ones count more.
+Train a Logistic Regression model on example tickets.
+Put it in a small Gradio app so you can try it.
+Data
 
-## How it works
+60 sample tickets written in everyday language. They're not real company data. The number per team is uneven on purpose, because real queues aren't balanced.
 
-1. Clean up the text. Lowercase it and remove symbols, but keep numbers like "403" and "2FA".
-2. Turn the words into numbers with TF-IDF, so common words count less and rare ones count more.
-3. Train a Logistic Regression model on example tickets.
-4. Put it in a small Gradio app so you can try it.
+How well does it work?
 
-## Data
+It got 58.3% on the test set, which is 7 out of 12 tickets right.
 
-About [60] sample tickets in everyday language. They're not real company data. The number per team is uneven on purpose, because real queues aren't balanced.
+That's not great, and the test is tiny, so one ticket moves the score by about 8 points. I'm sharing the number as it is. This is a first version built on a very small dataset, and the main thing holding it back is the amount of data.
 
-## How well does it work?
-
-- Test score: **[X]%** (only [12] test tickets, so it's a rough number)
-- 5-fold cross-validation average: **[X]%**
-
-That's too small to trust much. One ticket can change the score a lot.
-
-## Where it fails
-
+Where it fails
 Tickets that mix two topics. "Invoice for my laptop fix" is a billing question, but it goes to Hardware because of the word "laptop".
+It can't say "I don't know". Any message gets sent to one of the four teams, even when it isn't sure.
+What's next
+Try more data, ideally real tickets
+Look at which tickets it gets wrong and fix those patterns
+Add a "needs a human" answer when it isn't sure
+Try a model that understands meaning, like sentence embeddings
+Host the demo somewhere with a permanent link
+Try it
 
-It also can't say "I don't know". Any message gets sent to one of the four teams.
+Click the Colab button above, then Runtime → Run all. The demo shows up at the bottom.
 
-## What's next
-
-- Try real ticket data
-- Add a "needs a human" answer when it isn't sure
-- Try a model that understands meaning, like sentence embeddings
-- Host the demo somewhere with a permanent link
-
-## Try it
-
-Click the Colab button above, then **Runtime → Run all**. The demo shows up at the bottom.
-
-To run it on your own computer, install the packages with `pip install scikit-learn pandas gradio` and open the notebook.
+To run it on your own computer, install the packages with pip install scikit-learn pandas gradio and open the notebook.
 
 Built with Python, pandas, scikit-learn and Gradio.
