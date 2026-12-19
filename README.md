@@ -1,48 +1,57 @@
-# IT Support Ticket Router
+IT Support Ticket Router
 
-This project automatically reads an IT support message and sends it to the right team. Instead of a person reading every ticket manually, the program predicts which department should handle the issue and shows how confident it is in that choice.
+A small project that reads an IT support ticket and guesses which team should handle it.
 
-## What It Does
+You type something like "my laptop won't turn on" and it tells you the most likely department, with a score for each one.
 
-When someone types in an IT problem, the app sorts it into one of four teams:
+Open In Colab:
 
-* **Cloud & Network:** Wi-Fi, VPN, servers, DNS, and cloud network issues.
-* **Security & Access:** Locked accounts, password resets, two-factor login problems, and permissions.
-* **Hardware & Devices:** Broken laptops, batteries, monitors, keyboards, chargers, and printers.
-* **Billing & Licensing:** Software licenses, renewals, subscriptions, and cloud invoices.
 
-It also includes a simple web interface (built with Gradio) where anyone can type a ticket or click an example to test it right away.
 
-## How It Works
+Click the button, then Runtime → Run all. At the bottom you'll get a small demo you can type tickets into.
 
-1. **Cleans the text:** Turns all words lowercase and removes extra punctuation and spaces so the text is easy to compare.
-2. **Learns from examples:** Uses 120 sample support tickets (30 for each team). It trains on 96 tickets and keeps 24 aside to test how well it learned.
-3. **Finds key words:** Uses TF-IDF and Logistic Regression (from Python's `scikit-learn` library) to spot which words and short phrases belong to each department.
-4. **Shows the result:** Displays the top matching departments along with a confidence score for each one.
+<img width="1916" height="807" alt="image" src="https://github.com/user-attachments/assets/9655be25-b3fb-47cc-838a-97c02c40965b" />
 
-## Test Results
 
-* **Accuracy:** **100%** on the 24 test tickets.
-* **Note:** Because these 120 tickets are clean, single-topic practice examples, the score is very high. Real support tickets are messier and often mix two problems together, so accuracy on live company data would be lower.
 
-## Tools Used
+The four departments
+Cloud & Network – servers, VPN, wifi, databases
+Security & Access – passwords, logins, permissions, suspicious emails
+Hardware & Devices – laptops, screens, printers, headsets
+Billing & Licensing – invoices, subscriptions, license keys
+How it works
+Clean the text. Make everything lowercase and remove symbols, but keep numbers (things like "403" and "2FA" matter in tickets).
+Turn words into numbers. I used TF-IDF. Common words like "the" count less, and rare useful words count more.
+Train a simple model. Logistic Regression learns which words go with which department.
+Show it in a small app. I used Gradio so anyone can type a ticket and see the result.
+Data
 
-* **Python**
-* **pandas** (for organizing the ticket data)
-* **scikit-learn** (for text processing and prediction)
-* **Gradio** (for the interactive demo screen)
+I used around [60] example tickets written in everyday language, with uneven numbers per department, like a real queue. They are sample tickets, not real company data.
 
-## How to Run It
+Results
+Score on a held-out test set: [your number]% (only [12] test tickets, so treat it as a rough number)
+Average with 5-fold cross-validation: [your number]%
 
-1. Open `IT_SUPPORT_TICKET_ROUTER.ipynb` using the **Open in Colab** button at the top of the notebook.
-2. Click **Runtime → Run all** in the top menu.
-3. Scroll to the bottom cell to try out the live ticket box.
+I'm not claiming it's ready for real use. With so little data, one ticket changes the score a lot.
 
-## What I Want to Add Next
-* **Manual review rule:** Send unclear tickets (where confidence is below 45%) to a human agent instead of guessing.
-* **More realistic data:** Train the model on messier tickets with typos and mixed issues.
-* **API setup:** Turn the notebook code into a small web service that can connect to real helpdesk tools.
+What it gets wrong
 
-* **Manual review rule:** Send unclear tickets (where confidence is below 45%) to a human agent instead of guessing.
-* **More realistic data:** Train the model on messier tickets with typos and mixed issues.
-* **API setup:** Turn the notebook code into a small web service that can connect to real helpdesk tools.
+I tested it by hand and it struggles when a ticket mixes two topics. For example, "invoice for my laptop fix" is a billing question, but it gets sent to Hardware because it leans on words like "laptop". It also has no "I don't know" option, so a random message still gets sent to one of the four departments.
+
+What I'd do next
+Try it on real ticket data
+Add a "needs a human" answer when the model isn't sure
+Try a model that understands meaning better than word counts, like sentence embeddings
+Host it somewhere with a permanent link
+Run it yourself
+
+The easiest way is the Colab button at the top. To run it on your own computer:
+
+bash
+pip install scikit-learn pandas gradio
+
+Then open IT_SUPPORT_TICKET_ROUTER.ipynb in Jupyter and run the cells in order.
+
+Built with
+
+Python, pandas, scikit-learn, Gradio
