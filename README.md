@@ -3,6 +3,11 @@ IT Support Ticket Router
 Type in an IT support ticket and it guesses which team should handle it.
 
 Open In Colab:
+https://colab.research.google.com/github/richardmasawi/it-support-ticket-router/blob/main/IT_SUPPORT_TICKET_ROUTER.ipynb
+
+Live test of the demo:
+<img width="1741" height="622" alt="image" src="https://github.com/user-attachments/assets/95790624-e048-452b-92c8-5176124539bb" />
+
 
 
 What it does
