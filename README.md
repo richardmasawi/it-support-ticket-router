@@ -5,6 +5,7 @@ A small project that reads an IT support ticket and guesses which team should ha
 You type something like "my laptop won't turn on" and it tells you the most likely department, with a score for each one.
 
 Open In Colab:
+https://colab.research.google.com/github/richardmasawi/it-support-ticket-router/blob/main/IT_SUPPORT_TICKET_ROUTER.ipynb
 
 
 
