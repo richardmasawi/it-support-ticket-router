@@ -2,7 +2,7 @@
 
 Type in an IT support ticket and it guesses which team should handle it.
 
-Open in collab: (https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/richardmasawi/it-support-ticket-router/blob/main/IT_SUPPORT_TICKET_ROUTER.ipynb)
+Open in collab: https://colab.research.google.com/github/richardmasawi/it-support-ticket-router/blob/main/IT_SUPPORT_TICKET_ROUTER.ipynb
 
 Live screenshot of the demo:
 <img width="1917" height="690" alt="image" src="https://github.com/user-attachments/assets/e3d1cd7c-bee0-43be-be33-42101d392ca1" />
